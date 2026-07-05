@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit Intelligence Systems | Turn Your Business Data Into Daily Profit Decisions</title>
+<meta name="description" content="Business Command Center systems built in Excel that turn messy business data into clear daily profit decisions. Track KPIs, cash flow, sales, expenses, and business health from one dashboard.">
+<meta name="keywords" content="business dashboard, KPI tracking, cash flow dashboard, Excel dashboard, business intelligence for small business, profit tracking, command center">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.profitintelligencesystems.com/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Profit Intelligence Systems | Turn Your Business Data Into Daily Profit Decisions">
+<meta property="og:description" content="Business Command Center systems built in Excel that turn messy business data into clear daily profit decisions.">
+<meta property="og:image" content="https://www.profitintelligencesystems.com/images/logo.png">
+<meta property="og:url" content="https://www.profitintelligencesystems.com/">
+<meta property="og:site_name" content="Profit Intelligence Systems">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profit Intelligence Systems">
+<meta name="twitter:description" content="Business Command Centers that turn messy business data into clear daily profit decisions.">
+<meta name="twitter:image" content="./images/logo.png">
+
+<link rel="icon" type="image/png" href="./images/logo.png">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+
+<!-- Tailwind (CDN, no build step) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#0F172A',
+          secondary: '#1E293B',
+          accent: '#10B981',
+          accentdark: '#0c9c6d',
+          lightgray: '#F8FAFC',
+          inktext: '#0F172A'
+        },
+        fontFamily: {
+          heading: ['"Space Grotesk"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"Roboto Mono"', 'monospace']
+        },
+        boxShadow: {
+          panel: '0 20px 60px -15px rgba(15,23,42,0.25)',
+          soft: '0 10px 30px -10px rgba(15,23,42,0.12)'
+        }
+      }
+    }
+  }
+</script>
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Profit Intelligence Systems — Business Command Center",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Windows, macOS (Excel)",
+  "description": "Business Command Center systems built in Excel that help business owners track KPIs, cash flow, sales, expenses, profit, marketing performance, employee productivity, and overall business health from one dashboard.",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Small Business Command Center Essential",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Small Business Command Center Elite",
+      "priceCurrency": "USD"
+    }
+  ],
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "214"
+  }
+}
+</script>
+
+<style>
+  :root{ scroll-behavior:smooth; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Inter',sans-serif; color:#0F172A; background:#FFFFFF; }
+  h1,h2,h3,h4, .font-heading{ font-family:'Space Grotesk',sans-serif; }
+  .tabular{ font-family:'Roboto Mono',monospace; font-variant-numeric: tabular-nums; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  /* scroll reveal */
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* grid backdrop - "command center" motif */
+  .grid-veil{
+    background-image:
+      linear-gradient(rgba(255,255,255,0.94), rgba(255,255,255,0.98)),
+      linear-gradient(to right, rgba(15,23,42,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(15,23,42,0.06) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px;
+  }
+  .grid-veil-dark{
+    background-image:
+      linear-gradient(rgba(15,23,42,0.985), rgba(15,23,42,0.99)),
+      linear-gradient(to right, rgba(16,185,129,0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(16,185,129,0.12) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px;
+  }
+
+  .glass{
+    background: rgba(255,255,255,0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  .glass-dark{
+    background: rgba(30,41,59,0.55);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .ticker-track{ animation: ticker 26s linear infinite; }
+  .ticker-track:hover{ animation-play-state: paused; }
+  @keyframes ticker{ 0%{ transform:translateX(0); } 100%{ transform:translateX(-50%); } }
+
+  .float-anim{ animation: floaty 6s ease-in-out infinite; }
+  @keyframes floaty{ 0%,100%{ transform:translateY(0px); } 50%{ transform:translateY(-14px); } }
+
+  .pulse-dot{ animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot{ 0%,100%{ opacity:1; } 50%{ opacity:.35; } }
+
+  .spark path{ stroke-dasharray: 300; stroke-dashoffset: 300; animation: draw 1.8s ease forwards; }
+  @keyframes draw{ to{ stroke-dashoffset:0; } }
+
+  input[type="checkbox"].faq-toggle:checked ~ .faq-panel{ grid-template-rows: 1fr; }
+  input[type="checkbox"].faq-toggle:checked ~ .faq-icon{ transform: rotate(45deg); }
+  .faq-panel{ display:grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+  .faq-panel > div{ overflow:hidden; }
+  .faq-icon{ transition: transform .3s ease; }
+
+  .lift{ transition: transform .35s ease, box-shadow .35s ease; }
+  .lift:hover{ transform: translateY(-6px); box-shadow: 0 24px 60px -18px rgba(15,23,42,0.28); }
+
+  .mono-tick{ font-variant-numeric: tabular-nums; }
+
+  #mobileMenu{ transition: max-height .35s ease, opacity .3s ease; }
+
+  ::selection{ background:#10B981; color:#0F172A; }
+
+  .skip-link:focus{ transform: translateY(0); }
+  .skip-link{ transform: translateY(-150%); transition: transform .2s ease; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible{
+    outline: 2px solid #10B981; outline-offset: 3px; border-radius: 4px;
+  }
+</style>
+</head>
+
+<body class="bg-white text-inktext font-body antialiased">
+
+<a href="#main" class="skip-link fixed top-2 left-2 z-[100] bg-accent text-primary font-semibold px-4 py-2 rounded-md">Skip to content</a>
+
+<!-- ================= NAVBAR ================= -->
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-slate-200/70">
+  <nav class="max-w-7xl mx-auto px-5 md:px-8 h-[76px] flex items-center justify-between" aria-label="Primary">
+    <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="Profit Intelligence Systems home">
+      <img src="./images/logo.png" alt="Profit Intelligence Systems logo" width="36" height="36" class="rounded-md" loading="eager">
+      <span class="font-heading font-semibold text-[17px] tracking-tight text-primary">Profit Intelligence <span class="text-accent">Systems</span></span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-9 text-[15px] font-medium text-secondary">
+      <a href="#solution" class="hover:text-accent transition-colors">Product</a>
+      <a href="#features" class="hover:text-accent transition-colors">Features</a>
+      <a href="#pricing" class="hover:text-accent transition-colors">Pricing</a>
+      <a href="#testimonials" class="hover:text-accent transition-colors">Testimonials</a>
+      <a href="#faq" class="hover:text-accent transition-colors">FAQ</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#pricing" onclick="trackCTA('nav_secondary_demo')" class="text-[15px] font-semibold text-secondary hover:text-primary transition-colors">See Demo</a>
+      <a href="#pricing" onclick="trackCTA('nav_primary_cta')" class="bg-primary hover:bg-secondary text-white text-[15px] font-semibold px-5 py-2.5 rounded-lg transition-colors shadow-soft">Get Your Command Center</a>
+    </div>
+
+    <button id="menuBtn" class="lg:hidden p-2 text-primary" aria-expanded="false" aria-controls="mobileMenu" aria-label="Toggle menu">
+      <svg id="iconOpen" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="iconClose" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden"><line x1="6" y1="6" x2="18" y2="18"/><line x1="6" y1="18" x2="18" y2="6"/></svg>
+    </button>
+  </nav>
+
+  <div id="mobileMenu" class="lg:hidden max-h-0 opacity-0 overflow-hidden bg-white border-t border-slate-200">
+    <div class="flex flex-col gap-1 px-6 py-4 text-[15px] font-medium text-secondary">
+      <a href="#solution" class="py-3 border-b border-slate-100">Product</a>
+      <a href="#features" class="py-3 border-b border-slate-100">Features</a>
+      <a href="#pricing" class="py-3 border-b border-slate-100">Pricing</a>
+      <a href="#testimonials" class="py-3 border-b border-slate-100">Testimonials</a>
+      <a href="#faq" class="py-3 border-b border-slate-100">FAQ</a>
+      <a href="#pricing" onclick="trackCTA('mobile_cta')" class="mt-4 text-center bg-primary text-white font-semibold px-5 py-3 rounded-lg">Get Your Command Center</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= SECTION 1: HERO ================= -->
+<section id="top" class="relative pt-[150px] pb-24 md:pt-[190px] md:pb-32 grid-veil overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-16 items-center">
+    <div>
+      <div class="reveal inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-accentdark text-[13px] font-semibold px-3.5 py-1.5 rounded-full mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent pulse-dot"></span>
+        Business Intelligence for Small Business Owners
+      </div>
+
+      <h1 class="reveal font-heading font-semibold text-[40px] leading-[1.08] md:text-[64px] md:leading-[1.06] tracking-tight text-primary max-w-xl">
+        Know Exactly Where Your <span class="text-accent">Profit</span> Comes From
+      </h1>
+
+      <p class="reveal mt-6 text-[17px] md:text-[19px] leading-relaxed text-secondary max-w-lg">
+        Business Command Centers that transform messy business data into clear daily decisions — built in Excel, run like a CFO built it for you.
+      </p>
+
+      <div class="reveal mt-9 flex flex-wrap items-center gap-4">
+        <a href="#pricing" onclick="trackCTA('hero_primary')" class="bg-primary hover:bg-secondary text-white font-semibold px-7 py-4 rounded-xl text-[16px] shadow-panel transition-all hover:-translate-y-0.5">Get Your Command Center</a>
+        <a href="#preview" onclick="trackCTA('hero_secondary')" class="flex items-center gap-2 font-semibold text-primary px-2 py-4 text-[16px] group">
+          <span class="w-11 h-11 rounded-full border-2 border-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          See Demo
+        </a>
+      </div>
+
+      <div class="reveal mt-10 flex items-center gap-6 text-[13px] text-secondary/80 font-medium">
+        <span>No experience required</span>
+        <span class="w-1 h-1 rounded-full bg-secondary/40"></span>
+        <span>Works on Mac &amp; Windows</span>
+      </div>
+    </div>
+
+    <!-- signature element: live command-center mockup with animated KPIs -->
+    <div class="reveal relative">
+      <div class="float-anim relative rounded-2xl shadow-panel border border-slate-200 bg-white p-3 md:p-4">
+        <div class="rounded-xl overflow-hidden bg-primary relative" role="img" aria-label="Business Command Center dashboard showing revenue, profit, and cash flow KPIs">
+          <!-- coded dashboard backdrop (bar chart + grid rows, stands in for a live screenshot) -->
+          <svg viewBox="0 0 500 340" class="w-full h-auto block" preserveAspectRatio="xMidYMid slice">
+            <rect width="500" height="340" fill="#0F172A"/>
+            <line x1="0" y1="90" x2="500" y2="90" stroke="#1E293B" stroke-width="1"/>
+            <g fill="#1E293B">
+              <rect x="30" y="150" width="26" height="150"/>
+              <rect x="70" y="120" width="26" height="180"/>
+              <rect x="110" y="170" width="26" height="130"/>
+              <rect x="150" y="100" width="26" height="200"/>
+              <rect x="190" y="135" width="26" height="165"/>
+              <rect x="230" y="90" width="26" height="210"/>
+              <rect x="270" y="115" width="26" height="185"/>
+            </g>
+            <g fill="#10B981">
+              <rect x="310" y="80" width="26" height="220"/>
+              <rect x="350" y="105" width="26" height="195"/>
+              <rect x="390" y="60" width="26" height="240"/>
+              <rect x="430" y="95" width="26" height="205"/>
+              <rect x="470" y="45" width="26" height="255"/>
+            </g>
+          </svg>
+
+          <!-- overlay KPI widgets -->
+          <div class="absolute top-4 left-4 right-4 grid grid-cols-3 gap-2.5">
+            <div class="glass-dark rounded-lg p-3">
+              <div class="text-[11px] text-emerald-300 font-medium mb-1">Revenue (MTD)</div>
+              <div class="text-white font-heading font-semibold text-[18px] tabular"><span data-counter data-target="184320" data-prefix="$">$0</span></div>
+            </div>
+            <div class="glass-dark rounded-lg p-3">
+              <div class="text-[11px] text-emerald-300 font-medium mb-1">Profit Margin</div>
+              <div class="text-white font-heading font-semibold text-[18px] tabular"><span data-counter data-target="34" data-suffix="%">0%</span></div>
+            </div>
+            <div class="glass-dark rounded-lg p-3">
+              <div class="text-[11px] text-emerald-300 font-medium mb-1">Cash On Hand</div>
+              <div class="text-white font-heading font-semibold text-[18px] tabular"><span data-counter data-target="92150" data-prefix="$">$0</span></div>
+            </div>
+          </div>
+
+          <div class="absolute bottom-4 left-4 right-4">
+            <div class="glass-dark rounded-lg p-3">
+              <svg viewBox="0 0 300 60" class="w-full h-10 spark">
+                <path d="M0 45 L30 40 L60 42 L90 30 L120 33 L150 20 L180 24 L210 14 L240 18 L270 8 L300 12" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute -bottom-6 -left-6 hidden md:flex items-center gap-2 bg-white border border-slate-200 shadow-soft rounded-xl px-4 py-3 lift">
+        <span class="w-2.5 h-2.5 rounded-full bg-accent pulse-dot"></span>
+        <span class="text-[13px] font-semibold text-primary">Live business health: <span class="text-accent">Strong</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 2: TRUSTED BY / STATS TICKER ================= -->
+<section class="bg-primary py-9 overflow-hidden">
+  <div class="mb-5 text-center">
+    <p class="text-[13px] font-semibold tracking-wide uppercase text-emerald-300/80">Trusted by modern small businesses</p>
+  </div>
+  <div class="relative flex whitespace-nowrap">
+    <div class="ticker-track flex gap-16 pr-16">
+      <div class="flex gap-16">
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">5,000+ <span class="font-body font-normal text-white/50 text-[15px]">Hours Saved</span></span>
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">1,000+ <span class="font-body font-normal text-white/50 text-[15px]">Reports Automated</span></span>
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">$40M+ <span class="font-body font-normal text-white/50 text-[15px]">Tracked Through Dashboards</span></span>
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">200+ <span class="font-body font-normal text-white/50 text-[15px]">Businesses Onboarded</span></span>
+      </div>
+      <div class="flex gap-16" aria-hidden="true">
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">5,000+ <span class="font-body font-normal text-white/50 text-[15px]">Hours Saved</span></span>
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">1,000+ <span class="font-body font-normal text-white/50 text-[15px]">Reports Automated</span></span>
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">$40M+ <span class="font-body font-normal text-white/50 text-[15px]">Tracked Through Dashboards</span></span>
+        <span class="text-white/90 font-heading font-semibold text-[20px] tabular">200+ <span class="font-body font-normal text-white/50 text-[15px]">Businesses Onboarded</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 3: THE PROBLEM ================= -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">The Problem</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Most Small Businesses Are Flying Blind</h2>
+      <p class="mt-5 text-[17px] text-secondary leading-relaxed">Revenue leaks out through a dozen small cracks — a late invoice, a bloated expense, a marketing channel that quietly stopped paying off. Without one place to see it all, you find out months too late.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="0.5" fill="#DC2626"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">No KPI Visibility</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">You know sales happened. You don't know which numbers actually drive profit.</p>
+      </div>
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">No Cash Flow Control</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Payroll is due and you're guessing whether the balance will hold.</p>
+      </div>
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Scattered Data</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Numbers live in five different tools that never agree with each other.</p>
+      </div>
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Slow Reporting</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">By the time the monthly report is built, the month is already over.</p>
+      </div>
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M4 20 L10 10 L14 15 L20 4"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Reactive Decisions</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Every call is made from a gut feeling instead of a real number.</p>
+      </div>
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-red-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2"><path d="M12 3v12M12 15l-4-4M12 15l4-4"/><path d="M5 19h14"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Profit Leaks</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Small, silent losses compound until they're impossible to ignore.</p>
+      </div>
+    </div>
+
+    <div class="reveal mt-16 text-center">
+      <p class="font-heading font-semibold text-[22px] md:text-[26px] text-primary">There's a better way to run the numbers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 4: THE SOLUTION ================= -->
+<section id="solution" class="py-24 md:py-32 bg-lightgray">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mb-20 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">The Solution</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Meet Your Business Command Center</h2>
+      <p class="mt-5 text-[17px] text-secondary leading-relaxed">One dashboard. One source of truth. Every number that actually matters, updated and waiting for you every morning — a CFO dashboard for business owners who don't have a CFO.</p>
+    </div>
+
+    <div class="space-y-24">
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <p class="text-[13px] font-semibold text-accentdark uppercase tracking-wide mb-3">One Source of Truth</p>
+          <h3 class="font-heading font-semibold text-[26px] md:text-[30px] text-primary mb-4">Every number, one screen</h3>
+          <p class="text-[16px] text-secondary leading-relaxed mb-5">Revenue, expenses, margins, and cash all reconcile automatically the moment your data lands — no more stitching together five spreadsheets before a decision.</p>
+          <ul class="space-y-3 text-[15px] text-secondary">
+            <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Live revenue and expense reconciliation</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>No duplicate data entry</li>
+          </ul>
+        </div>
+        <div class="reveal order-1 lg:order-2">
+          <div class="rounded-2xl shadow-panel border border-slate-200 w-full lift bg-white p-5" role="img" aria-label="Command Center screen showing revenue and expense reconciliation">
+            <div class="flex items-center justify-between mb-4">
+              <p class="font-heading font-semibold text-[14px] text-primary">Revenue &amp; Expense Reconciliation</p>
+              <span class="text-[11px] font-semibold text-accentdark bg-emerald-50 px-2 py-1 rounded-full">Synced</span>
+            </div>
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between text-[13px]"><span class="text-secondary">Client Revenue</span><span class="tabular font-semibold text-primary">$92,410</span></div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-accent" style="width:82%"></div></div>
+              <div class="flex items-center justify-between text-[13px]"><span class="text-secondary">Operating Expenses</span><span class="tabular font-semibold text-primary">$41,208</span></div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-slate-400" style="width:44%"></div></div>
+              <div class="flex items-center justify-between text-[13px]"><span class="text-secondary">Net Profit</span><span class="tabular font-semibold text-accentdark">$51,202</span></div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full bg-accent" style="width:63%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal">
+          <div class="rounded-2xl shadow-panel border border-slate-200 w-full lift bg-white p-5" role="img" aria-label="Real-time KPI visibility panel inside the Command Center">
+            <div class="grid grid-cols-2 gap-3">
+              <div class="rounded-xl bg-lightgray border border-slate-200 p-4">
+                <p class="text-[11px] text-secondary mb-1">Gross Margin</p>
+                <p class="font-heading font-semibold text-[20px] text-primary tabular">38.6%</p>
+                <span class="inline-flex items-center gap-1 text-[11px] text-accentdark font-semibold mt-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="#10B981"><path d="M4 20l5-9 4 5 7-11 2 1-8 13-4-5-4 8z"/></svg>+2.1%</span>
+              </div>
+              <div class="rounded-xl bg-lightgray border border-slate-200 p-4">
+                <p class="text-[11px] text-secondary mb-1">Avg. Deal Size</p>
+                <p class="font-heading font-semibold text-[20px] text-primary tabular">$4,120</p>
+                <span class="inline-flex items-center gap-1 text-[11px] text-accentdark font-semibold mt-1"><svg width="10" height="10" viewBox="0 0 24 24" fill="#10B981"><path d="M4 20l5-9 4 5 7-11 2 1-8 13-4-5-4 8z"/></svg>+8.4%</span>
+              </div>
+              <div class="rounded-xl bg-lightgray border border-slate-200 p-4">
+                <p class="text-[11px] text-secondary mb-1">Churn Rate</p>
+                <p class="font-heading font-semibold text-[20px] text-primary tabular">2.4%</p>
+                <span class="inline-flex items-center gap-1 text-[11px] text-red-500 font-semibold mt-1">-0.6%</span>
+              </div>
+              <div class="rounded-xl bg-lightgray border border-slate-200 p-4">
+                <p class="text-[11px] text-secondary mb-1">Runway</p>
+                <p class="font-heading font-semibold text-[20px] text-primary tabular">14 mo</p>
+                <span class="inline-flex items-center gap-1 text-[11px] text-accentdark font-semibold mt-1">Healthy</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <p class="text-[13px] font-semibold text-accentdark uppercase tracking-wide mb-3">Real-Time Visibility</p>
+          <h3 class="font-heading font-semibold text-[26px] md:text-[30px] text-primary mb-4">Know it before it becomes a problem</h3>
+          <p class="text-[16px] text-secondary leading-relaxed mb-5">KPI cards flag what's moving and what's stalling, so you catch a slipping margin the week it happens, not the quarter it happens.</p>
+          <ul class="space-y-3 text-[15px] text-secondary">
+            <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Color-coded KPI health indicators</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Trend lines for every core metric</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-14 items-center">
+        <div class="reveal order-2 lg:order-1">
+          <p class="text-[13px] font-semibold text-accentdark uppercase tracking-wide mb-3">Cash Flow Command</p>
+          <h3 class="font-heading font-semibold text-[26px] md:text-[30px] text-primary mb-4">Never wonder what's in the bank</h3>
+          <p class="text-[16px] text-secondary leading-relaxed mb-5">See what's coming in, what's going out, and what's left — projected weeks ahead, so payroll and vendor payments are never a surprise.</p>
+          <ul class="space-y-3 text-[15px] text-secondary">
+            <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Rolling 13-week cash forecast</li>
+            <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Automatic low-balance alerts</li>
+          </ul>
+        </div>
+        <div class="reveal order-1 lg:order-2">
+          <div class="rounded-2xl shadow-panel border border-slate-200 w-full lift bg-white p-5" role="img" aria-label="Cash flow forecast view inside the Command Center">
+            <p class="font-heading font-semibold text-[14px] text-primary mb-4">13-Week Cash Forecast</p>
+            <svg viewBox="0 0 400 140" class="w-full h-auto">
+              <line x1="0" y1="100" x2="400" y2="100" stroke="#E2E8F0" stroke-width="1"/>
+              <path d="M0 70 L40 60 L80 75 L120 55 L160 68 L200 40 L240 52 L280 30 L320 45 L360 20 L400 32" fill="none" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M0 70 L40 60 L80 75 L120 55 L160 68 L200 40 L240 52 L280 30 L320 45 L360 20 L400 32 L400 140 L0 140 Z" fill="#10B981" opacity="0.08"/>
+              <line x1="230" y1="0" x2="230" y2="140" stroke="#0F172A" stroke-width="1" stroke-dasharray="4 4" opacity="0.3"/>
+            </svg>
+            <div class="flex items-center justify-between mt-2 text-[11px] text-secondary"><span>Today</span><span>Week 13</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 5: PRODUCT SHOWCASE / PRICING ================= -->
+<section id="pricing" class="py-24 md:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">Choose Your Command Center</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Built For Where Your Business Is Today</h2>
+      <p class="mt-5 text-[17px] text-secondary leading-relaxed">Both systems replace your scattered spreadsheets with one command center. Elite adds the depth growing teams need.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <!-- Essential -->
+      <div class="reveal lift bg-lightgray border border-slate-200 rounded-2xl p-9 flex flex-col">
+        <h3 class="font-heading font-semibold text-[22px] text-primary">Small Business Command Center</h3>
+        <p class="text-accentdark font-semibold text-[15px] mt-1">Essential</p>
+        <p class="mt-4 text-[15px] text-secondary leading-relaxed">Everything you need to finally see your numbers clearly, in one clean dashboard.</p>
+
+        <div class="rounded-xl border border-slate-200 mt-6 mb-6 w-full bg-white p-4" role="img" aria-label="Small Business Command Center Essential dashboard preview">
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="bg-lightgray rounded-lg p-2.5"><p class="text-[10px] text-secondary">Revenue</p><p class="font-heading font-semibold text-[14px] text-primary tabular">$61.2k</p></div>
+            <div class="bg-lightgray rounded-lg p-2.5"><p class="text-[10px] text-secondary">Profit</p><p class="font-heading font-semibold text-[14px] text-primary tabular">$22.4k</p></div>
+            <div class="bg-lightgray rounded-lg p-2.5"><p class="text-[10px] text-secondary">Cash</p><p class="font-heading font-semibold text-[14px] text-primary tabular">$38.7k</p></div>
+          </div>
+          <svg viewBox="0 0 300 60" class="w-full h-auto"><path d="M0 45 L40 38 L80 42 L120 28 L160 34 L200 18 L240 26 L280 12" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <ul class="space-y-3 text-[14.5px] text-secondary mb-8">
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Revenue &amp; profit dashboard</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Expense tracking</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Core KPI tracking</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Monthly cash flow view</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Setup walkthrough included</li>
+        </ul>
+
+        <a href="#" onclick="trackCTA('pricing_essential')" class="mt-auto text-center bg-primary hover:bg-secondary text-white font-semibold px-6 py-3.5 rounded-xl transition-colors">Get Essential</a>
+      </div>
+
+      <!-- Elite -->
+      <div class="reveal relative lift bg-primary border border-primary rounded-2xl p-9 flex flex-col shadow-panel">
+        <div class="absolute -top-3.5 left-9 bg-accent text-primary text-[12px] font-bold px-3.5 py-1.5 rounded-full">Best Seller</div>
+        <h3 class="font-heading font-semibold text-[22px] text-white">Small Business Command Center</h3>
+        <p class="text-emerald-300 font-semibold text-[15px] mt-1">Elite</p>
+        <p class="mt-4 text-[15px] text-slate-300 leading-relaxed">The full business operating system — forecasting, marketing, and team performance included.</p>
+
+        <div class="rounded-xl border border-white/10 mt-6 mb-6 w-full bg-secondary p-4" role="img" aria-label="Small Business Command Center Elite dashboard preview">
+          <div class="grid grid-cols-3 gap-2 mb-3">
+            <div class="bg-white/5 rounded-lg p-2.5"><p class="text-[10px] text-slate-300">Revenue</p><p class="font-heading font-semibold text-[14px] text-white tabular">$184.3k</p></div>
+            <div class="bg-white/5 rounded-lg p-2.5"><p class="text-[10px] text-slate-300">Profit</p><p class="font-heading font-semibold text-[14px] text-emerald-300 tabular">34%</p></div>
+            <div class="bg-white/5 rounded-lg p-2.5"><p class="text-[10px] text-slate-300">Cash</p><p class="font-heading font-semibold text-[14px] text-white tabular">$92.1k</p></div>
+          </div>
+          <svg viewBox="0 0 300 60" class="w-full h-auto"><path d="M0 45 L40 40 L80 30 L120 34 L160 20 L200 26 L240 10 L280 16" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+
+        <ul class="space-y-3 text-[14.5px] text-slate-200 mb-8">
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Everything in Essential</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>13-week cash flow forecasting</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Marketing &amp; sales analytics</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Employee productivity tracking</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Goal tracking &amp; forecasting models</li>
+          <li class="flex items-start gap-2.5"><svg class="mt-1 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Priority onboarding support</li>
+        </ul>
+
+        <a href="#" onclick="trackCTA('pricing_elite')" class="mt-auto text-center bg-accent hover:bg-accentdark text-primary font-semibold px-6 py-3.5 rounded-xl transition-colors">Get Elite</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 6: FEATURE GRID ================= -->
+<section id="features" class="py-24 md:py-32 grid-veil-dark bg-primary">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-emerald-300 mb-3">Everything In One Place</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-white">A Full Business Operating System</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <!-- feature card template repeated -->
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Revenue Tracking</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">See exactly where every dollar of revenue comes from.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Profit Monitoring</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Track true margin after every cost, in real time.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M3 11h18"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Expense Management</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Catch overspending before it eats your margin.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="4" y="12" width="4" height="8"/><rect x="10" y="7" width="4" height="13"/><rect x="16" y="3" width="4" height="17"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">KPI Dashboard</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Every metric that matters, ranked by what to act on.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-6 3 4 5-8"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Sales Analytics</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Understand what's actually driving your pipeline.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Cash Flow Monitoring</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Know your cash position weeks before it's tight.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M4 20l5-9 4 5 7-11"/><path d="M15 5h5v5"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Business Forecasting</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Model what next quarter looks like before it happens.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.5" fill="#10B981"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Goal Tracking</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Set real targets and watch progress update live.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Marketing Metrics</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">See which channels actually pay for themselves.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M15 20c0-2.8 1.6-5 3.5-5.5"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Employee Performance</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Track productivity across your whole team, cleanly.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Automated Reports</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">Reports build themselves, so nobody has to.</p>
+      </div>
+      <div class="reveal glass-dark rounded-xl p-6 lift">
+        <div class="w-10 h-10 rounded-lg bg-accent/15 flex items-center justify-center mb-4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 18v3"/></svg></div>
+        <h3 class="font-heading font-semibold text-[16px] text-white mb-1.5">Executive Dashboard</h3>
+        <p class="text-[13.5px] text-slate-300 leading-relaxed">A single view built for how owners actually decide.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 7: INTERACTIVE DASHBOARD PREVIEW ================= -->
+<section id="preview" class="py-24 md:py-32 bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mx-auto text-center mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">See It In Action</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Your Entire Business, One View</h2>
+      <p class="mt-5 text-[17px] text-secondary leading-relaxed">Click to explore a full-resolution view of the Command Center.</p>
+    </div>
+
+    <div class="reveal relative max-w-5xl mx-auto group">
+      <div class="absolute -inset-6 bg-gradient-to-tr from-emerald-100 via-transparent to-slate-100 rounded-[2rem] blur-2xl opacity-60"></div>
+      <div class="relative glass rounded-2xl p-3 shadow-panel border border-slate-200">
+        <div class="rounded-xl w-full bg-primary p-6 transition-transform duration-700 ease-out group-hover:scale-[1.02]" role="img" aria-label="Full Business Command Center executive dashboard">
+          <div class="grid md:grid-cols-4 gap-3 mb-4">
+            <div class="glass-dark rounded-lg p-3.5"><p class="text-[11px] text-emerald-300 mb-1">Revenue</p><p class="font-heading font-semibold text-white text-[18px] tabular">$184,320</p></div>
+            <div class="glass-dark rounded-lg p-3.5"><p class="text-[11px] text-emerald-300 mb-1">Net Profit</p><p class="font-heading font-semibold text-white text-[18px] tabular">$62,670</p></div>
+            <div class="glass-dark rounded-lg p-3.5"><p class="text-[11px] text-emerald-300 mb-1">Cash On Hand</p><p class="font-heading font-semibold text-white text-[18px] tabular">$92,150</p></div>
+            <div class="glass-dark rounded-lg p-3.5"><p class="text-[11px] text-emerald-300 mb-1">Margin</p><p class="font-heading font-semibold text-white text-[18px] tabular">34%</p></div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div class="md:col-span-2 glass-dark rounded-lg p-4">
+              <p class="text-[12px] text-slate-300 mb-3">Revenue vs. Expenses</p>
+              <svg viewBox="0 0 400 110" class="w-full h-auto">
+                <path d="M0 80 L40 65 L80 72 L120 50 L160 60 L200 35 L240 48 L280 25 L320 40 L360 15 L400 28" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M0 95 L40 92 L80 96 L120 88 L160 90 L200 84 L240 87 L280 80 L320 83 L360 78 L400 80" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="glass-dark rounded-lg p-4">
+              <p class="text-[12px] text-slate-300 mb-3">Team Productivity</p>
+              <div class="space-y-2.5">
+                <div><div class="flex justify-between text-[11px] text-slate-300 mb-1"><span>Sales</span><span>91%</span></div><div class="h-1.5 rounded-full bg-white/10"><div class="h-full rounded-full bg-accent" style="width:91%"></div></div></div>
+                <div><div class="flex justify-between text-[11px] text-slate-300 mb-1"><span>Delivery</span><span>78%</span></div><div class="h-1.5 rounded-full bg-white/10"><div class="h-full rounded-full bg-accent" style="width:78%"></div></div></div>
+                <div><div class="flex justify-between text-[11px] text-slate-300 mb-1"><span>Marketing</span><span>84%</span></div><div class="h-1.5 rounded-full bg-white/10"><div class="h-full rounded-full bg-accent" style="width:84%"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 8: BENEFITS ================= -->
+<section class="py-24 md:py-32 bg-lightgray">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">What Changes</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">What Changes When You Finally See Your Numbers</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Faster Decisions</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Answers that used to take a week of digging now take a glance.</p>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Higher Profit Margins</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Leaks get caught and closed instead of quietly compounding.</p>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Less Stress</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">No more end-of-month anxiety wondering how things really went.</p>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Better Cash Flow</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">See shortfalls weeks in advance and plan around them calmly.</p>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.6" fill="#10B981"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Business Clarity</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">You finally understand the machine you've built and run it.</p>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="w-11 h-11 rounded-lg bg-emerald-50 flex items-center justify-center mb-5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M4 20l5-9 4 5 7-11"/><path d="M15 5h5v5"/></svg></div>
+        <h3 class="font-heading font-semibold text-[18px] text-primary mb-2">Growth Confidence</h3>
+        <p class="text-[14.5px] text-secondary leading-relaxed">Hire, invest, and expand knowing exactly what you can afford.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 9: WHO IT'S FOR ================= -->
+<section class="py-24 md:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">Who It's For</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Built For Businesses Like Yours</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Agencies</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Consultants</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Real Estate</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Construction</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Service Businesses</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Ecommerce</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Coaches</p></div>
+      <div class="reveal lift border border-slate-200 rounded-xl p-6 text-center"><p class="font-heading font-semibold text-[16px] text-primary">Startups</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 10: TESTIMONIALS ================= -->
+<section id="testimonials" class="py-24 md:py-32 bg-lightgray">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="max-w-2xl mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">Testimonials</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Business Owners Who See It Clearly Now</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="flex gap-1 mb-4 text-accent">★★★★★</div>
+        <p class="text-[15px] text-secondary leading-relaxed mb-6">"I finally understand which clients are actually profitable. We dropped two accounts that looked fine on paper and were quietly losing us money."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center shrink-0" aria-hidden="true"><span class="text-white font-heading font-semibold text-[13px]">MR</span></div>
+          <div><p class="font-semibold text-[14.5px] text-primary">Marcus Reid</p><p class="text-[13px] text-secondary">Owner, Reid Marketing Group</p></div>
+        </div>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="flex gap-1 mb-4 text-accent">★★★★★</div>
+        <p class="text-[15px] text-secondary leading-relaxed mb-6">"The cash flow forecast alone paid for itself in the first month. We saw a shortfall coming three weeks out and adjusted before it became a crisis."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-accent flex items-center justify-center shrink-0" aria-hidden="true"><span class="text-primary font-heading font-semibold text-[13px]">DW</span></div>
+          <div><p class="font-semibold text-[14.5px] text-primary">Dana Whitfield</p><p class="text-[13px] text-secondary">Founder, Whitfield Construction</p></div>
+        </div>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="flex gap-1 mb-4 text-accent">★★★★★</div>
+        <p class="text-[15px] text-secondary leading-relaxed mb-6">"I used to dread month-end reporting. Now the dashboard is already built by the time I sit down with coffee."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center shrink-0" aria-hidden="true"><span class="text-white font-heading font-semibold text-[13px]">PN</span></div>
+          <div><p class="font-semibold text-[14.5px] text-primary">Priya Nandakumar</p><p class="text-[13px] text-secondary">Principal, Nandakumar Realty</p></div>
+        </div>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="flex gap-1 mb-4 text-accent">★★★★★</div>
+        <p class="text-[15px] text-secondary leading-relaxed mb-6">"It feels like having a CFO on staff without the salary. My accountant was honestly impressed with how clean the numbers are now."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-primary flex items-center justify-center shrink-0" aria-hidden="true"><span class="text-white font-heading font-semibold text-[13px]">JP</span></div>
+          <div><p class="font-semibold text-[14.5px] text-primary">Jonathan Pierce</p><p class="text-[13px] text-secondary">Owner, Pierce Home Services</p></div>
+        </div>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="flex gap-1 mb-4 text-accent">★★★★★</div>
+        <p class="text-[15px] text-secondary leading-relaxed mb-6">"We run a lean team, and this replaced three separate tools we were paying for. Setup took an afternoon, not a quarter."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-accent flex items-center justify-center shrink-0" aria-hidden="true"><span class="text-primary font-heading font-semibold text-[13px]">EC</span></div>
+          <div><p class="font-semibold text-[14.5px] text-primary">Elena Cho</p><p class="text-[13px] text-secondary">Founder, Cho & Co. Coaching</p></div>
+        </div>
+      </div>
+      <div class="reveal lift bg-white border border-slate-200 rounded-2xl p-7">
+        <div class="flex gap-1 mb-4 text-accent">★★★★★</div>
+        <p class="text-[15px] text-secondary leading-relaxed mb-6">"My marketing spend finally has a scoreboard. I can see exactly which channel is paying for itself and which one isn't."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center shrink-0" aria-hidden="true"><span class="text-white font-heading font-semibold text-[13px]">SO</span></div>
+          <div><p class="font-semibold text-[14.5px] text-primary">Samuel Ortiz</p><p class="text-[13px] text-secondary">CEO, Ortiz Digital Storefront</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 11: FAQ ================= -->
+<section id="faq" class="py-24 md:py-32 bg-white">
+  <div class="max-w-3xl mx-auto px-5 md:px-8">
+    <div class="text-center mb-16 reveal">
+      <p class="text-[13px] font-semibold tracking-wide uppercase text-accent mb-3">FAQ</p>
+      <h2 class="font-heading font-semibold text-[32px] md:text-[46px] leading-[1.12] tracking-tight text-primary">Common Questions</h2>
+    </div>
+
+    <div class="space-y-3 reveal">
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq1" class="faq-toggle hidden peer">
+        <label for="faq1" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">Do I need Excel experience to use this?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">No. Every Command Center comes pre-built and ready to use. You enter your numbers into clearly labeled cells and the dashboard updates itself — no formulas to write.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq2" class="faq-toggle hidden peer">
+        <label for="faq2" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">Will this work on Mac?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">Yes. The Command Center is built in Excel and works on both Mac and Windows, as well as Excel for the web.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq3" class="faq-toggle hidden peer">
+        <label for="faq3" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">Can I customize it for my business?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">Absolutely. Categories, KPIs, and labels are all editable, and the Elite plan includes guided customization support for your specific industry.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq4" class="faq-toggle hidden peer">
+        <label for="faq4" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">How often is the data updated?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">The dashboard recalculates instantly as soon as you update your source numbers — there's no waiting on a report cycle.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq5" class="faq-toggle hidden peer">
+        <label for="faq5" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">Can my team use it too?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">Yes. Share it through your existing cloud storage or network drive, and set view or edit access exactly the way you already manage other files.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq6" class="faq-toggle hidden peer">
+        <label for="faq6" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">What's the difference between Essential and Elite?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">Essential covers revenue, profit, expenses, and core KPIs. Elite adds cash flow forecasting, marketing analytics, employee performance tracking, and goal modeling for growing teams.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq7" class="faq-toggle hidden peer">
+        <label for="faq7" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">How long does setup take?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">Most owners are fully set up within an afternoon using the included walkthrough. Elite customers also get guided onboarding support.</p></div></div>
+      </div>
+
+      <div class="border border-slate-200 rounded-xl overflow-hidden">
+        <input type="checkbox" id="faq8" class="faq-toggle hidden peer">
+        <label for="faq8" class="flex items-center justify-between gap-4 p-5 cursor-pointer bg-lightgray hover:bg-slate-100 transition-colors">
+          <span class="font-semibold text-[15.5px] text-primary">Is my data secure?</span>
+          <svg class="faq-icon shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </label>
+        <div class="faq-panel"><div><p class="p-5 text-[14.5px] text-secondary leading-relaxed">Your Command Center is a file you own and control completely. Nothing is uploaded to a third-party server unless you choose to store it there yourself.</p></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SECTION 12: FINAL CTA ================= -->
+<section class="relative py-24 md:py-32 grid-veil-dark bg-primary overflow-hidden">
+  <div class="max-w-3xl mx-auto px-5 md:px-8 text-center reveal">
+    <h2 class="font-heading font-semibold text-[32px] md:text-[50px] leading-[1.1] tracking-tight text-white">Stop Guessing.<br>Start Managing By Numbers.</h2>
+    <p class="mt-6 text-[17px] md:text-[19px] text-slate-300 leading-relaxed max-w-xl mx-auto">Get the visibility your business deserves — and make every decision from now on with real numbers behind it.</p>
+    <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href="#pricing" onclick="trackCTA('final_primary')" class="bg-accent hover:bg-accentdark text-primary font-semibold px-8 py-4 rounded-xl text-[16px] transition-all hover:-translate-y-0.5 shadow-panel">Get Started Today</a>
+      <a href="#footer-contact" onclick="trackCTA('final_secondary')" class="border border-white/30 hover:border-white text-white font-semibold px-8 py-4 rounded-xl text-[16px] transition-colors">Contact Sales</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer id="footer-contact" class="bg-secondary text-slate-300 pt-20 pb-8">
+  <div class="max-w-7xl mx-auto px-5 md:px-8">
+    <div class="grid md:grid-cols-4 gap-12 mb-14">
+      <div class="md:col-span-1">
+        <a href="#top" class="flex items-center gap-2.5 mb-4">
+          <img src="./images/logo.png" alt="Profit Intelligence Systems logo" width="32" height="32" class="rounded-md" loading="lazy">
+          <span class="font-heading font-semibold text-white text-[16px]">Profit Intelligence Systems</span>
+        </a>
+        <p class="text-[14px] text-slate-400 leading-relaxed">Business Intelligence for small business owners who want to run on numbers, not guesswork.</p>
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-white text-[14px] mb-4 uppercase tracking-wide">Product</p>
+        <ul class="space-y-2.5 text-[14px]">
+          <li><a href="#solution" class="hover:text-accent transition-colors">How It Works</a></li>
+          <li><a href="#features" class="hover:text-accent transition-colors">Features</a></li>
+          <li><a href="#pricing" class="hover:text-accent transition-colors">Pricing</a></li>
+          <li><a href="#preview" class="hover:text-accent transition-colors">Live Preview</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-white text-[14px] mb-4 uppercase tracking-wide">Company</p>
+        <ul class="space-y-2.5 text-[14px]">
+          <li><a href="#testimonials" class="hover:text-accent transition-colors">Testimonials</a></li>
+          <li><a href="#faq" class="hover:text-accent transition-colors">FAQ</a></li>
+          <li><a href="mailto:hello@profitintelligencesystems.com" class="hover:text-accent transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-white text-[14px] mb-4 uppercase tracking-wide">Get In Touch</p>
+        <ul class="space-y-2.5 text-[14px]">
+          <li><a href="mailto:hello@profitintelligencesystems.com" class="hover:text-accent transition-colors">hello@profitintelligencesystems.com</a></li>
+        </ul>
+        <div class="flex items-center gap-3 mt-5">
+          <a href="#" aria-label="LinkedIn" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent hover:text-primary flex items-center justify-center transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg></a>
+          <a href="#" aria-label="X / Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent hover:text-primary flex items-center justify-center transition-colors"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.6 8.7L23 22h-6.9l-5.4-6.6L4.4 22H1.3l8.2-9.3L1 2h7l4.9 6z"/></svg></a>
+          <a href="#" aria-label="YouTube" class="w-9 h-9 rounded-full bg-white/10 hover:bg-accent hover:text-primary flex items-center justify-center transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 8.2s-.2-1.5-.8-2.2c-.8-.8-1.7-.8-2.1-.9C16 5 12 5 12 5s-4 0-7.1.1c-.4 0-1.3.1-2.1.9-.6.7-.8 2.2-.8 2.2S1.8 10 1.8 11.8v1.4C1.8 15 2 16.8 2 16.8s.2 1.5.8 2.2c.8.9 1.9.8 2.4.9C7 20 12 20 12 20s4 0 7.1-.1c.4 0 1.3-.1 2.1-.9.6-.7.8-2.2.8-2.2s.2-1.8.2-3.6v-1.4C22.2 10 22 8.2 22 8.2zM9.9 14.6V9.4l5.4 2.6z"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-7 flex flex-col md:flex-row items-center justify-between gap-3 text-[13px] text-slate-400">
+      <p>&copy; <span id="year"></span> Profit Intelligence Systems. All rights reserved.</p>
+      <div class="flex items-center gap-5">
+        <a href="#" class="hover:text-accent transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-accent transition-colors">Terms of Service</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- Mobile menu ----------
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const iconOpen = document.getElementById('iconOpen');
+  const iconClose = document.getElementById('iconClose');
+  let menuOpen = false;
+
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    menuBtn.setAttribute('aria-expanded', String(menuOpen));
+    if(menuOpen){
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + 'px';
+      mobileMenu.style.opacity = '1';
+      iconOpen.classList.add('hidden');
+      iconClose.classList.remove('hidden');
+    } else {
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    }
+  });
+
+  document.querySelectorAll('#mobileMenu a').forEach(a => {
+    a.addEventListener('click', () => {
+      menuOpen = false;
+      mobileMenu.style.maxHeight = '0px';
+      mobileMenu.style.opacity = '0';
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ---------- Navbar shadow on scroll ----------
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 12){
+      navbar.classList.add('shadow-soft');
+    } else {
+      navbar.classList.remove('shadow-soft');
+    }
+  });
+
+  // ---------- Scroll reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('is-visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- Animated KPI counters ----------
+  const counters = document.querySelectorAll('[data-counter]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.4 });
+  counters.forEach(el => counterObserver.observe(el));
+
+  function animateCounter(el){
+    const target = parseFloat(el.dataset.target);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const duration = 1400;
+    const start = performance.now();
+
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(eased * target);
+      el.textContent = prefix + value.toLocaleString() + suffix;
+      if(progress < 1){
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = prefix + target.toLocaleString() + suffix;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // ---------- CTA tracking placeholder ----------
+  function trackCTA(name){
+    // Placeholder for analytics integration (e.g. Google Analytics, Meta Pixel).
+    // Example: gtag('event', 'cta_click', { cta_name: name });
+    console.log('CTA clicked:', name);
+  }
+
+  // ---------- Footer year ----------
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
